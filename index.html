@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>code-graph-neo path code viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Repo path code viewer</h1>
+      <p>
+        Search within <code>misssglory/code-graph-neo</code> for file paths and render copyable
+        code blocks.
+      </p>
+
+      <form id="searchForm">
+        <label for="pathQuery">Path contains</label>
+        <input id="pathQuery" name="pathQuery" required placeholder="e.g. src/index" />
+        <button type="submit">Find files</button>
+      </form>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="results"></section>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="result-card">
+        <div class="result-header">
+          <a class="file-link" target="_blank" rel="noreferrer"></a>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code></code></pre>
+      </article>
+    </template>
+
+    <script src="viewer.js" type="module"></script>
+  </body>
+</html>
